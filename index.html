@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>해수의 여러 가지 성질 · 복습 프로그램 | 무한쌤의 지구과학 ∞도전</title>
+<style>
+:root{
+  --deep:#08243f; --deep2:#0d3557; --mid:#1668a8; --sky:#3fa9e0; --pale:#d9eefb;
+  --ink:#12212e; --sub:#5b7185; --line:#dde7ef; --bg:#f4f8fb; --card:#ffffff;
+  --warm:#e8663c; --gold:#f0b429; --ok:#12a37a; --no:#e0524a;
+  --r:16px; --sh:0 2px 4px rgba(10,40,70,.05), 0 10px 30px rgba(10,40,70,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  line-height:1.65; -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{margin:0; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+p{margin:0}
+button{font-family:inherit}
+
+/* ---------- header ---------- */
+header{
+  background:linear-gradient(160deg,var(--deep) 0%,var(--deep2) 55%,var(--mid) 100%);
+  color:#fff; padding:34px 20px 30px; position:relative; overflow:hidden;
+}
+header::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:46px;
+  background:radial-gradient(120% 100% at 50% 0,transparent 58%,var(--bg) 60%);
+}
+.hwrap{max-width:1080px; margin:0 auto; position:relative; z-index:2}
+.brand{font-size:.82rem; letter-spacing:.22em; color:#8fd0f5; font-weight:700; margin-bottom:10px}
+header h1{font-size:clamp(1.5rem,4.4vw,2.15rem)}
+header .sub{color:#bfe2f8; margin-top:10px; font-size:.95rem; max-width:640px}
+.goals{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.goals span{
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+  padding:5px 12px; border-radius:999px; font-size:.8rem; font-weight:600;
+}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky; top:0; z-index:50; background:rgba(244,248,251,.92);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.nwrap{max-width:1080px; margin:0 auto; display:flex; gap:6px; padding:9px 12px; overflow-x:auto}
+.nwrap::-webkit-scrollbar{display:none}
+.tabbtn{
+  border:0; background:transparent; color:var(--sub); font-weight:700; font-size:.92rem;
+  padding:9px 15px; border-radius:10px; cursor:pointer; white-space:nowrap; transition:.16s;
+}
+.tabbtn:hover{background:#e6eff6; color:var(--deep2)}
+.tabbtn.on{background:var(--deep2); color:#fff}
+
+/* ---------- layout ---------- */
+main{max-width:1080px; margin:0 auto; padding:26px 16px 80px}
+.tab{display:none; animation:fade .28s ease}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh); padding:22px; margin-bottom:18px}
+.card h2{font-size:1.18rem; display:flex; align-items:center; gap:9px; margin-bottom:6px}
+.card h2 .num{
+  background:var(--pale); color:var(--deep2); font-size:.78rem; padding:3px 9px; border-radius:7px; font-weight:800;
+}
+.lead{color:var(--sub); font-size:.92rem; margin-bottom:16px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+.hint{
+  border-left:4px solid var(--sky); background:#eff8fe; padding:12px 14px;
+  border-radius:0 10px 10px 0; font-size:.9rem; margin-top:14px;
+}
+.hint b{color:var(--deep2)}
+.q{border-left-color:var(--gold); background:#fff9e9}
+.warnbox{border-left-color:var(--warm); background:#fdf0eb}
+
+/* controls */
+.ctrl{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0 14px}
+.ctrl label{font-size:.85rem; font-weight:700; color:var(--sub); min-width:96px}
+input[type=range]{flex:1; min-width:150px; accent-color:var(--mid); height:22px}
+.val{font-variant-numeric:tabular-nums; font-weight:800; color:var(--deep2); min-width:74px; text-align:right; font-size:.92rem}
+
+.pillrow{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.pill{
+  border:1.5px solid var(--line); background:#fff; color:var(--sub); font-weight:700; font-size:.85rem;
+  padding:7px 14px; border-radius:999px; cursor:pointer; transition:.15s;
+}
+.pill:hover{border-color:var(--sky)}
+.pill.on{background:var(--deep2); border-color:var(--deep2); color:#fff}
+
+table{width:100%; border-collapse:collapse; font-size:.88rem; margin-top:8px}
+th,td{border:1px solid var(--line); padding:9px 10px; text-align:center}
+th{background:#eef4f9; color:var(--deep2); font-weight:800}
+td.l{text-align:left}
+.up{color:var(--no); font-weight:800}
+.dn{color:var(--mid); font-weight:800}
+
+svg{display:block; width:100%; height:auto}
+.svgbox{background:#fbfdff; border:1px solid var(--line); border-radius:12px; padding:8px}
+
+/* quiz */
+.qcard{border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px; background:#fff}
+.qhead{display:flex; gap:10px; align-items:flex-start; margin-bottom:12px}
+.qno{background:var(--deep2); color:#fff; font-size:.75rem; font-weight:800; padding:3px 8px; border-radius:6px; flex:none; margin-top:3px}
+.qtext{font-weight:700; font-size:.97rem}
+.opts{display:flex; flex-direction:column; gap:8px}
+.opt{
+  text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:10px;
+  padding:10px 13px; cursor:pointer; font-size:.9rem; transition:.15s; color:var(--ink);
+}
+.opt:hover:not(:disabled){border-color:var(--sky); background:#f5fbff}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok); background:#e9f8f3; font-weight:700}
+.opt.wrong{border-color:var(--no); background:#fdeceb}
+.exp{margin-top:12px; font-size:.88rem; background:#f4f8fb; border-radius:10px; padding:11px 13px; display:none}
+.exp.show{display:block}
+.exp b{color:var(--deep2)}
+.scorebar{
+  position:sticky; bottom:14px; margin-top:18px; background:var(--deep2); color:#fff;
+  border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between;
+  align-items:center; box-shadow:0 8px 24px rgba(8,36,63,.28); flex-wrap:wrap; gap:10px;
+}
+.scorebar b{font-size:1.2rem}
+.btn{
+  background:var(--sky); color:#04263f; border:0; font-weight:800; font-size:.86rem;
+  padding:9px 16px; border-radius:9px; cursor:pointer;
+}
+.btn:hover{background:#65bce8}
+footer{text-align:center; color:var(--sub); font-size:.82rem; padding:26px 16px 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand">무한쌤의 지구과학 ∞도전</div>
+    <h1>Ⅰ-01. 해수의 여러 가지 성질 <span style="opacity:.65">복습 프로그램</span></h1>
+    <p class="sub">수온·염분·밀도·용존 기체를 직접 움직여 보고, 실측 자료를 해석하며, 퀴즈로 점검하는 자기주도 복습 도구입니다.</p>
+    <div class="goals">
+      <span>🎯 층상 구조와 수온 분포</span>
+      <span>🧂 염분을 결정하는 요인</span>
+      <span>⚖️ T-S 다이어그램으로 밀도 찾기</span>
+      <span>🫧 용존 기체의 연직 분포</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="nwrap">
+  <button class="tabbtn on" data-tab="t1">① 층상 구조</button>
+  <button class="tabbtn" data-tab="t2">② 염분과 용존 기체</button>
+  <button class="tabbtn" data-tab="t3">③ 탐구 자료 해석</button>
+  <button class="tabbtn" data-tab="t4">④ T-S 다이어그램</button>
+  <button class="tabbtn" data-tab="t5">⑤ 확인 퀴즈</button>
+</div></nav>
+
+<main>
+<!-- ================= TAB 1 ================= -->
+<section id="t1" class="tab on">
+
+  <div class="card">
+    <h2><span class="num">01</span>해수의 층상 구조를 직접 만들어 보기</h2>
+    <p class="lead">바람의 세기와 표층 수온을 바꾸면 혼합층의 두께와 깊이에 따른 수온 변화 그래프가 함께 달라집니다. 슬라이더를 움직여 보세요.</p>
+
+    <div class="ctrl">
+      <label for="wind">바람의 세기</label>
+      <input type="range" id="wind" min="0" max="10" value="4">
+      <span class="val" id="windV">보통</span>
+    </div>
+    <div class="ctrl">
+      <label for="sst">표층 수온</label>
+      <input type="range" id="sst" min="4" max="30" value="25">
+      <span class="val" id="sstV">25 ℃</span>
+    </div>
+
+    <div class="svgbox">
+      <svg id="layerSvg" viewBox="0 0 660 400" role="img" aria-label="해수의 층상 구조와 깊이에 따른 수온 변화">
+        <defs>
+          <linearGradient id="gMix" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7fd0f2"/><stop offset="100%" stop-color="#4fb3e0"/>
+          </linearGradient>
+          <linearGradient id="gThe" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3f95cf"/><stop offset="100%" stop-color="#1a4f86"/>
+          </linearGradient>
+          <linearGradient id="gDeep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#173f6d"/><stop offset="100%" stop-color="#0a2544"/>
+          </linearGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#0d3557"/>
+          </marker>
+        </defs>
+
+        <!-- sky -->
+        <rect x="30" y="16" width="290" height="54" fill="#eaf6ff" rx="6"/>
+        <g id="windArrows"></g>
+        <text id="windLbl" x="175" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#0d3557">바람</text>
+
+        <!-- ocean -->
+        <rect id="mixR"  x="30" y="70"  width="290" height="70"  fill="url(#gMix)"/>
+        <rect id="theR"  x="30" y="140" width="290" height="110" fill="url(#gThe)"/>
+        <rect id="deepR" x="30" y="250" width="290" height="110" fill="url(#gDeep)"/>
+        <rect x="30" y="70" width="290" height="290" fill="none" stroke="#0d3557" stroke-width="1.5"/>
+
+        <text id="mixT1"  x="175" y="0" text-anchor="middle" font-size="14" font-weight="800" fill="#06334f">혼합층</text>
+        <text id="mixT2"  x="175" y="0" text-anchor="middle" font-size="11" fill="#08415f">바람의 영향 O · 수온 일정</text>
+        <text id="theT1"  x="175" y="0" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">수온 약층</text>
+        <text id="theT2"  x="175" y="0" text-anchor="middle" font-size="11" fill="#d6ecfb">깊어질수록 수온 급감 · 매우 안정</text>
+        <text x="175" y="300" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">심해층</text>
+        <text x="175" y="318" text-anchor="middle" font-size="11" fill="#b9d3ea">태양 복사 에너지 영향 X · 연중 저온</text>
+
+        <text x="32" y="62" text-anchor="start" font-size="10" fill="#5b7185">0 m</text>
+        <text x="32" y="378" text-anchor="start" font-size="10" fill="#5b7185">깊이 ↓</text>
+
+        <!-- graph -->
+        <g id="graph">
+          <line x1="400" y1="70" x2="400" y2="360" stroke="#12212e" stroke-width="1.5" marker-end="url(#ar)"/>
+          <line x1="400" y1="70" x2="640" y2="70" stroke="#12212e" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text x="640" y="44" text-anchor="end" font-size="12" font-weight="700" fill="#12212e">수온 (℃) →</text>
+          <text x="392" y="378" text-anchor="end" font-size="12" font-weight="700" fill="#12212e">깊이 ↓</text>
+          <g id="gridT"></g>
+          <path id="profile" fill="none" stroke="#e8663c" stroke-width="3.5" stroke-linejoin="round"/>
+          <line id="mixLine" x1="400" y1="140" x2="640" y2="140" stroke="#4fb3e0" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <line id="theLine" x1="400" y1="250" x2="640" y2="250" stroke="#4fb3e0" stroke-dasharray="5 4" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hint" id="layerMsg"></div>
+    <div class="hint q">
+      <b>Q.</b> 바람이 아주 강하게 오래 불면 혼합층은 어떻게 될까? 그리고 그때 수온 약층은?<br>
+      → 혼합층이 <b>두꺼워지고</b>, 그만큼 수온 약층은 <b>더 깊은 곳에서 시작</b>합니다. (심해층의 저온은 그대로)
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">02</span>수온을 결정하는 두 가지 열쇠</h2>
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:1rem;margin-bottom:8px">🌞 태양 복사 에너지</h3>
+        <p style="font-size:.9rem;color:var(--sub)">표층 수온은 태양 복사 에너지량에 <b>비례</b>합니다. 그래서 <b>저위도 &gt; 고위도</b>. 또 태양 복사 에너지는 대부분 수심이 얕은 곳에서 흡수되므로 깊어질수록 수온이 낮아집니다.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;margin-bottom:8px">🌀 해류</h3>
+        <p style="font-size:.9rem;color:var(--sub)">같은 위도인데 수온이 다르다면? <b>해류</b>를 의심하세요. <b>난류</b>가 흐르는 해역은 주변보다 따뜻하고, <b>한류</b>가 흐르는 해역은 더 차갑습니다.</p>
+      </div>
+    </div>
+    <div class="hint">과거에는 배에서 직접 측정 → 오늘날에는 <b>온도계를 바다에 넣어 측정</b>하고 <b>인공위성으로 값을 전달</b>받습니다. 수온이 변하면 태풍의 세기, 기체의 용해도, 나아가 생물의 생존까지 달라지기 때문에 <b>지속적인 해양 모니터링</b>이 중요합니다.</div>
+  </div>
+</section>
+<!-- ================= TAB 2 ================= -->
+<section id="t2" class="tab">
+  <div class="card">
+    <h2><span class="num">03</span>염분 시뮬레이터</h2>
+    <p class="lead">염분[psu]은 <b>해수 1 kg에 녹아 있는 염류의 양(g)</b>입니다. 아래 조건을 바꾸면 표층 염분이 어떻게 달라지는지 확인해 보세요.</p>
+
+    <div class="pillrow" id="salPresets">
+      <button class="pill on" data-p="mid">중위도 고압대(맑음)</button>
+      <button class="pill" data-p="eq">적도 저압대(비 많음)</button>
+      <button class="pill" data-p="pol">극지방(빙하가 녹는 곳)</button>
+      <button class="pill" data-p="cst">육지에 접한 연안</button>
+    </div>
+
+    <div class="ctrl"><label for="evap">증발량</label><input type="range" id="evap" min="0" max="100" value="80"><span class="val" id="evapV">80</span></div>
+    <div class="ctrl"><label for="prec">강수량</label><input type="range" id="prec" min="0" max="100" value="30"><span class="val" id="precV">30</span></div>
+    <div class="ctrl"><label for="fresh">담수 유입</label><input type="range" id="fresh" min="0" max="100" value="5"><span class="val" id="freshV">5</span></div>
+
+    <div class="svgbox">
+      <svg id="salSvg" viewBox="0 0 660 200" role="img" aria-label="염분 게이지">
+        <rect x="40" y="70" width="580" height="34" rx="17" fill="#e9f1f7"/>
+        <rect id="salBar" x="40" y="70" width="300" height="34" rx="17" fill="#1668a8"/>
+        <g font-size="11" fill="#5b7185" text-anchor="middle">
+          <text x="40"  y="124">28</text><text x="185" y="124">31</text>
+          <text x="330" y="124">34</text><text x="475" y="124">37</text><text x="620" y="124">40</text>
+        </g>
+        <text x="40" y="58" font-size="13" font-weight="800" fill="#0d3557">표층 염분</text>
+        <text id="salTxt" x="620" y="58" font-size="20" font-weight="800" fill="#0d3557" text-anchor="end">35.0 psu</text>
+        <text id="salDesc" x="40" y="160" font-size="13" fill="#12212e"></text>
+      </svg>
+    </div>
+
+    <table>
+      <tr><th style="width:34%">염분을 바꾸는 요인</th><th>사례</th></tr>
+      <tr><td><b>증발량 − 강수량</b></td><td class="l">중위도 고압대는 날씨가 맑아 <b>증발량 &gt; 강수량</b> → 염분 <span class="up">높음</span></td></tr>
+      <tr><td><b>빙하</b></td><td class="l">빙하가 <b>녹는 곳</b>은 담수가 더해지므로 염분 <span class="dn">낮음</span> (얼 때는 염류가 남아 염분 ↑)</td></tr>
+      <tr><td><b>담수의 유입</b><br><span style="font-size:.8rem;color:var(--sub)">빙하·하천 등</span></td><td class="l">하천이 흘러드는 <b>육지에 접한 연안</b>은 염분 <span class="dn">낮음</span></td></tr>
+    </table>
+
+    <div class="hint q"><b>[탐구] 우리나라 주변 해양의 염분 분포 비교하기</b><br>
+      1) <b>같은 계절, 다른 해역</b> → 연안의 면적(담수 유입량)을 비교한다. 큰 강이 흘러드는 <b>황해</b>가 동해보다 염분이 낮다.<br>
+      2) <b>같은 해역, 다른 계절</b> → 날씨(강수량)를 비교한다. 장마·태풍이 있는 <b>여름철(8월)</b>이 겨울철(2월)보다 염분이 낮다.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">04</span>용존 기체의 연직 분포</h2>
+    <p class="lead">용존 기체는 해수에 녹아 있는 기체입니다. 깊이에 따라 생물의 활동이 달라지므로 분포도 달라집니다.</p>
+    <div class="svgbox">
+      <svg viewBox="0 0 660 370" role="img" aria-label="용존 산소와 용존 이산화 탄소의 깊이별 분포">
+        <line x1="60" y1="40" x2="60" y2="290" stroke="#12212e" stroke-width="1.5"/>
+        <line x1="60" y1="40" x2="620" y2="40" stroke="#12212e" stroke-width="1.5"/>
+        <text x="620" y="30" text-anchor="end" font-size="12" font-weight="700">농도 →</text>
+        <text x="66" y="24" font-size="12" font-weight="700">깊이 ↓</text>
+
+        <g stroke="#eef4f9" stroke-width="1">
+          <line x1="60" y1="110" x2="620" y2="110"/><line x1="60" y1="190" x2="620" y2="190"/>
+        </g>
+        <g font-size="11" fill="#5b7185">
+          <text x="66" y="72">표층 [광합성]</text>
+          <text x="66" y="150">중간층 [호흡·분해]</text>
+          <text x="66" y="228">심층 [극지방 해수 공급]</text>
+        </g>
+
+        <!-- O2 -->
+        <path d="M480 45 L470 105 L200 150 L210 190 L430 285" fill="none" stroke="#12a37a" stroke-width="3.5"/>
+        <!-- CO2 -->
+        <path d="M180 45 L195 105 L470 150 L465 190 L520 285" fill="none" stroke="#e8663c" stroke-width="3.5" stroke-dasharray="7 5"/>
+
+        <g font-size="12" font-weight="800">
+          <line x1="150" y1="330" x2="185" y2="330" stroke="#12a37a" stroke-width="3.5"/>
+          <text x="193" y="335" fill="#12a37a">용존 산소</text>
+          <line x1="330" y1="330" x2="365" y2="330" stroke="#e8663c" stroke-width="3.5" stroke-dasharray="7 5"/>
+          <text x="373" y="335" fill="#e8663c">용존 이산화 탄소</text>
+        </g>
+      </svg>
+    </div>
+
+    <table>
+      <tr><th>해양 생물의 활동</th><th>용존 산소</th><th>용존 이산화 탄소</th></tr>
+      <tr><td class="l"><b>표층</b> [광합성]</td><td class="up">↑</td><td class="dn">↓</td></tr>
+      <tr><td class="l"><b>중간층</b> [호흡]</td><td class="dn">↓</td><td class="up">↑</td></tr>
+      <tr><td class="l"><b>심층</b> [극 해수 공급]</td><td class="up">↑</td><td class="up">↑</td></tr>
+    </table>
+
+    <div class="hint"><b>기체의 용해도 ∝ 수압 / 수온</b> — 수압이 클수록(깊을수록) 잘 녹고, 수온이 높을수록 잘 녹지 않습니다.</div>
+    <div class="hint warnbox"><b>Q.</b> 지구 온난화로 수온이 상승하면 표층의 용존 산소량은?<br>
+      → 수온이 오르면 기체의 용해도가 <b>감소</b>하므로 표층 용존 산소량은 <b>줄어듭니다.</b> 호흡할 산소가 부족해져 해양 생물의 생존이 위협받습니다.</div>
+  </div>
+</section>
+<!-- ================= TAB 3 ================= -->
+<section id="t3" class="tab">
+  <div class="card">
+    <h2><span class="num">05</span>[탐구] 인공위성 자료 — 우리나라 해양의 계절별·지역별 수온</h2>
+    <p class="lead">아래 세 가지 비교를 눌러 보고, <b>먼저 스스로 이유를 말해 본 뒤</b> 해설을 확인하세요.</p>
+
+    <div class="pillrow" id="satPills">
+      <button class="pill on" data-s="0">① 동해 2월 VS 8월</button>
+      <button class="pill" data-s="1">② 8월 동해 VS 황해</button>
+      <button class="pill" data-s="2">③ 2월 동해 VS 남해</button>
+    </div>
+
+    <div class="svgbox">
+      <svg id="satSvg" viewBox="0 0 660 250" role="img" aria-label="해역별 표층 수온 비교">
+        <rect id="satA" x="70" y="60" width="200" height="140" rx="12"/>
+        <rect id="satB" x="390" y="60" width="200" height="140" rx="12"/>
+        <text id="satAn" x="170" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#0d3557"></text>
+        <text id="satBn" x="490" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#0d3557"></text>
+        <text id="satAt" x="170" y="140" text-anchor="middle" font-size="30" font-weight="800" fill="#fff"></text>
+        <text id="satBt" x="490" y="140" text-anchor="middle" font-size="30" font-weight="800" fill="#fff"></text>
+        <text x="330" y="140" text-anchor="middle" font-size="22" font-weight="800" fill="#5b7185">VS</text>
+        <text id="satAs" x="170" y="222" text-anchor="middle" font-size="12" fill="#5b7185"></text>
+        <text id="satBs" x="490" y="222" text-anchor="middle" font-size="12" fill="#5b7185"></text>
+      </svg>
+    </div>
+    <div class="hint q" id="satWhy"></div>
+    <button class="btn" id="satBtn">해설 확인하기</button>
+    <div class="hint" id="satAns" style="display:none"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">06</span>[탐구] ARGO 자료 — 황해의 깊이에 따른 수온·염분·밀도</h2>
+    <p class="lead">ARGO 플로트가 보내온 연직 분포입니다. 보고 싶은 값을 고르면 2월과 8월을 겹쳐서 비교합니다.</p>
+    <div class="pillrow" id="argoPills">
+      <button class="pill on" data-v="temp">수온</button>
+      <button class="pill" data-v="sal">염분</button>
+      <button class="pill" data-v="den">밀도</button>
+    </div>
+    <div class="svgbox">
+      <svg id="argoSvg" viewBox="0 0 660 340" role="img" aria-label="황해 2월과 8월의 연직 분포"></svg>
+    </div>
+    <div class="hint" id="argoMsg"></div>
+  </div>
+</section>
+
+<!-- ================= TAB 4 ================= -->
+<section id="t4" class="tab">
+  <div class="card">
+    <h2><span class="num">07</span>[탐구] T-S 다이어그램으로 해수의 밀도 비교하기</h2>
+    <p class="lead">수온(T)과 염분(S)을 알면 밀도를 찾을 수 있습니다. 두 해수 <b>A</b>와 <b>B</b>를 움직여 밀도를 비교해 보세요. 회색 곡선은 밀도가 같은 선(등밀도선)입니다.</p>
+
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:.95rem;color:#e8663c;margin-bottom:8px">🔴 해수 A</h3>
+        <div class="ctrl"><label for="tA">수온</label><input type="range" id="tA" min="0" max="30" step="0.5" value="24"><span class="val" id="tAV">24 ℃</span></div>
+        <div class="ctrl"><label for="sA">염분</label><input type="range" id="sA" min="30" max="38" step="0.1" value="33.5"><span class="val" id="sAV">33.5</span></div>
+      </div>
+      <div>
+        <h3 style="font-size:.95rem;color:#1668a8;margin-bottom:8px">🔵 해수 B</h3>
+        <div class="ctrl"><label for="tB">수온</label><input type="range" id="tB" min="0" max="30" step="0.5" value="6"><span class="val" id="tBV">6 ℃</span></div>
+        <div class="ctrl"><label for="sB">염분</label><input type="range" id="sB" min="30" max="38" step="0.1" value="34.5"><span class="val" id="sBV">34.5</span></div>
+      </div>
+    </div>
+
+    <div class="svgbox">
+      <svg id="tsSvg" viewBox="0 0 660 430" role="img" aria-label="수온 염분도 (T-S 다이어그램)"></svg>
+    </div>
+
+    <div class="hint" id="tsMsg"></div>
+    <div class="hint q">
+      <b>3단계로 해석하기</b><br>
+      1) 해수의 수온과 염분을 가지고 <b>밀도를 찾는다</b> (두 값이 만나는 점이 놓인 등밀도선을 읽기).<br>
+      2) 두 해수의 <b>밀도를 비교</b>한다.<br>
+      3) 두 해수가 만나면 무슨 일이 생길지 설명한다 → <b>밀도가 큰 해수가 아래로 가라앉고 작은 해수가 위로 올라가며 대류</b>가 일어난다. (에어컨의 찬 공기가 내려오는 것, 끓는 물이 순환하는 것과 같은 원리)
+    </div>
+    <div class="hint">
+      <b>밀도 = 질량 / 부피 ≈ 염분 / 온도</b><br>
+      · 온도 ↑ ∝ 부피 ↑ (열팽창) → 밀도 ↓ &nbsp;&nbsp;<span style="color:var(--sub)">찌그러진 탁구공을 뜨거운 물에 넣으면 펴지는 것과 같음</span><br>
+      · 염분 ↑ ∝ 질량 ↑ → 밀도 ↑ &nbsp;&nbsp;<span style="color:var(--sub)">염분 = 해수 1 kg에 녹아 있는 염류의 g 수</span><br>
+      · 그래서 수심이 깊어질수록 수온이 낮아지고, 밀도는 커집니다.
+    </div>
+  </div>
+</section>
+<!-- ================= TAB 5 ================= -->
+<section id="t5" class="tab">
+  <div class="card">
+    <h2><span class="num">08</span>확인 퀴즈</h2>
+    <p class="lead">한 문항을 고르면 바로 채점되고 해설이 나타납니다. 총 14문항입니다.</p>
+    <div id="quiz"></div>
+    <div class="scorebar">
+      <div>푼 문제 <b id="done">0</b> / 14 &nbsp;·&nbsp; 맞힌 개수 <b id="score">0</b></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="grade" style="font-size:.88rem;opacity:.9"></span>
+        <button class="btn" id="reset">다시 풀기</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>무한쌤의 지구과학 ∞도전 · Ⅰ-01 해수의 여러 가지 성질 복습 프로그램</footer>
+
+<script>
+/* ---------- 공통: 해수 밀도(EOS-80, 1기압) ---------- */
+function sigmaT(T,S){
+  var rw=999.842594+6.793952e-2*T-9.095290e-3*T*T+1.001685e-4*Math.pow(T,3)
+        -1.120083e-6*Math.pow(T,4)+6.536332e-9*Math.pow(T,5);
+  var A=8.24493e-1-4.0899e-3*T+7.6438e-5*T*T-8.2467e-7*Math.pow(T,3)+5.3875e-9*Math.pow(T,4);
+  var B=-5.72466e-3+1.0227e-4*T-1.6546e-6*T*T;
+  var C=4.8314e-4;
+  return rw+A*S+B*Math.pow(S,1.5)+C*S*S-1000;
+}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function txt(x,y,s,a){var t=el('text',a||{});t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=s;return t;}
+
+/* ---------- 탭 ---------- */
+document.querySelectorAll('.tabbtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabbtn').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    document.getElementById(b.dataset.tab).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- ① 층상 구조 ---------- */
+var TOP=70, BOT=360, GX0=410, GX1=620;
+function tx(t){return GX0+(t/30)*(GX1-GX0);}
+(function(){
+  var g=document.getElementById('gridT');
+  [0,10,20,30].forEach(function(t){
+    g.appendChild(el('line',{x1:tx(t),y1:TOP,x2:tx(t),y2:BOT,stroke:'#e6eef5','stroke-width':1}));
+    var l=txt(tx(t),TOP-6,t,{'font-size':10,fill:'#5b7185','text-anchor':'middle'});
+    g.appendChild(l);
+  });
+})();
+function drawLayers(){
+  var w=+document.getElementById('wind').value, sst=+document.getElementById('sst').value;
+  document.getElementById('windV').textContent = w<=2?'약함':(w<=6?'보통':'강함');
+  document.getElementById('sstV').textContent = sst+' ℃';
+
+  var mixB = TOP + 22 + w*9;
+  var theB = Math.min(mixB + 118, 300);
+  document.getElementById('mixR').setAttribute('y',TOP);
+  document.getElementById('mixR').setAttribute('height',mixB-TOP);
+  document.getElementById('theR').setAttribute('y',mixB);
+  document.getElementById('theR').setAttribute('height',theB-mixB);
+  document.getElementById('deepR').setAttribute('y',theB);
+  document.getElementById('deepR').setAttribute('height',BOT-theB);
+
+  document.getElementById('mixT1').setAttribute('y',(TOP+mixB)/2-3);
+  document.getElementById('mixT2').setAttribute('y',(TOP+mixB)/2+14);
+  document.getElementById('theT1').setAttribute('y',(mixB+theB)/2-3);
+  document.getElementById('theT2').setAttribute('y',(mixB+theB)/2+14);
+  document.getElementById('mixLine').setAttribute('y1',mixB);
+  document.getElementById('mixLine').setAttribute('y2',mixB);
+  document.getElementById('theLine').setAttribute('y1',theB);
+  document.getElementById('theLine').setAttribute('y2',theB);
+
+  var wa=document.getElementById('windArrows'); wa.innerHTML='';
+  var n=1+Math.round(w/2.2);
+  for(var i=0;i<n;i++){
+    var y=44+i*7, len=20+w*6.5;
+    wa.appendChild(el('line',{x1:60,y1:y,x2:60+len,y2:y,stroke:'#0d3557','stroke-width':2,'marker-end':'url(#ar)',opacity:.25+w*0.07}));
+  }
+
+  var d='M'+tx(sst)+' '+TOP+' L'+tx(sst)+' '+mixB;
+  var steps=14;
+  for(var k=1;k<=steps;k++){
+    var f=k/steps;
+    var t=sst-(sst-2)*Math.pow(f,0.7);
+    d+=' L'+tx(t)+' '+(mixB+(theB-mixB)*f);
+  }
+  d+=' L'+tx(2)+' '+BOT;
+  document.getElementById('profile').setAttribute('d',d);
+
+  var msg;
+  if(w<=2) msg='바람이 <b>약해</b> 해수가 잘 섞이지 않으므로 혼합층이 <b>얇습니다.</b> 수온 약층이 얕은 곳에서부터 나타납니다.';
+  else if(w<=6) msg='바람이 <b>보통</b>일 때의 모습입니다. 혼합층 안에서는 해수가 섞여 <b>수온이 거의 일정</b>합니다.';
+  else msg='바람이 <b>강해</b> 해수가 깊은 곳까지 섞이므로 혼합층이 <b>두껍습니다.</b> 그만큼 수온 약층은 더 깊은 곳에서 시작합니다.';
+  msg += ' 표층 수온이 '+sst+'℃일 때 혼합층과 심해층의 수온 차가 '+(sst>15?'커서 수온 약층의 기울기가 <b>급합니다</b>':'작아서 수온 약층이 <b>뚜렷하지 않습니다</b>')+'.';
+  document.getElementById('layerMsg').innerHTML=msg;
+}
+document.getElementById('wind').addEventListener('input',drawLayers);
+document.getElementById('sst').addEventListener('input',drawLayers);
+drawLayers();
+
+/* ---------- ② 염분 ---------- */
+var presets={mid:[85,25,3],eq:[70,95,5],pol:[25,35,70],cst:[60,50,85]};
+function drawSal(){
+  var e=+document.getElementById('evap').value, p=+document.getElementById('prec').value, f=+document.getElementById('fresh').value;
+  document.getElementById('evapV').textContent=e;
+  document.getElementById('precV').textContent=p;
+  document.getElementById('freshV').textContent=f;
+  var sal=34.0+(e-p)*0.035-f*0.030;
+  sal=Math.max(28,Math.min(40,sal));
+  var w=(sal-28)/12*580;
+  document.getElementById('salBar').setAttribute('width',Math.max(6,w));
+  document.getElementById('salTxt').textContent=sal.toFixed(1)+' psu';
+  var d;
+  if(sal>=35.5) d='증발량이 강수량보다 훨씬 많아 염분이 매우 높습니다. (중위도 고압대의 특징)';
+  else if(sal>=34) d='세계 해양의 평균(약 35 psu)에 가까운 염분입니다.';
+  else if(sal>=32) d='강수 또는 담수 유입으로 염분이 다소 낮아졌습니다.';
+  else d='담수가 많이 들어와 염분이 크게 낮습니다. (연안·빙하가 녹는 해역의 특징)';
+  document.getElementById('salDesc').textContent=d;
+}
+['evap','prec','fresh'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){
+  document.querySelectorAll('#salPresets .pill').forEach(function(x){x.classList.remove('on')});
+  drawSal();
+});});
+document.querySelectorAll('#salPresets .pill').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#salPresets .pill').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var v=presets[b.dataset.p];
+    document.getElementById('evap').value=v[0];
+    document.getElementById('prec').value=v[1];
+    document.getElementById('fresh').value=v[2];
+    drawSal();
+  });
+});
+drawSal();
+
+/* ---------- ③ 인공위성 자료 ---------- */
+var sat=[
+ {a:['동해 2월',6],b:['동해 8월',26],as:'겨울',bs:'여름',
+  why:'같은 바다인데 계절에 따라 표층 수온이 20℃ 가까이 차이가 납니다. 무엇 때문일까요?',
+  ans:'<b>태양 복사 에너지</b>의 차이입니다. 여름철에는 태양 고도가 높아 단위 면적당 들어오는 태양 복사 에너지가 많으므로 표층 수온이 높습니다. 표층 수온은 태양 복사 에너지량에 <b>비례</b>합니다.'},
+ {a:['8월 동해',23],b:['8월 황해',26],as:'같은 계절, 다른 해역',bs:'같은 계절, 다른 해역',
+  why:'같은 8월인데 동해가 황해보다 표층 수온이 낮습니다. 위도는 비슷한데 왜 그럴까요?',
+  ans:'동해에는 북쪽에서 내려오는 <b>한류(북한 한류)</b>가 흐르기 때문입니다. 같은 위도라도 <b>해류</b>의 영향으로 수온이 달라질 수 있습니다. (황해는 수심이 얕아 태양 복사 에너지로 더 빨리 데워지는 것도 원인입니다.)'},
+ {a:['2월 동해',9],b:['2월 남해',14],as:'같은 계절, 다른 해역',bs:'같은 계절, 다른 해역',
+  why:'겨울인 2월에 남해가 동해보다 수온이 높습니다. 이유는 무엇일까요?',
+  ans:'남해에는 저위도에서 올라오는 <b>난류(쿠로시오 해류의 지류인 대마 난류)</b>가 흘러 들어오기 때문입니다. 난류는 따뜻한 물을 고위도로 운반하여 그 해역의 수온을 높입니다.'}
+];
+function tcol(t){
+  var f=Math.max(0,Math.min(1,(t-2)/26));
+  var r=Math.round(20+f*215), g=Math.round(90+f*70), b=Math.round(180-f*130);
+  return 'rgb('+r+','+g+','+b+')';
+}
+var satI=0;
+function drawSat(){
+  var d=sat[satI];
+  document.getElementById('satA').setAttribute('fill',tcol(d.a[1]));
+  document.getElementById('satB').setAttribute('fill',tcol(d.b[1]));
+  document.getElementById('satAn').textContent=d.a[0];
+  document.getElementById('satBn').textContent=d.b[0];
+  document.getElementById('satAt').textContent=d.a[1]+'℃';
+  document.getElementById('satBt').textContent=d.b[1]+'℃';
+  document.getElementById('satAs').textContent=d.as;
+  document.getElementById('satBs').textContent=d.bs;
+  document.getElementById('satWhy').innerHTML='<b>생각해 보기</b><br>'+d.why;
+  document.getElementById('satAns').innerHTML=d.ans;
+  document.getElementById('satAns').style.display='none';
+  document.getElementById('satBtn').textContent='해설 확인하기';
+}
+document.querySelectorAll('#satPills .pill').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#satPills .pill').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); satI=+b.dataset.s; drawSat();
+  });
+});
+document.getElementById('satBtn').addEventListener('click',function(){
+  var a=document.getElementById('satAns');
+  var show=a.style.display==='none';
+  a.style.display=show?'block':'none';
+  this.textContent=show?'해설 숨기기':'해설 확인하기';
+});
+drawSat();
+
+/* ---------- ③-2 ARGO ---------- */
+var depths=[0,10,20,30,40,50,60,70,80];
+var argo={
+  feb:{temp:[6.5,6.5,6.4,6.4,6.3,6.3,6.2,6.2,6.2], sal:[32.6,32.6,32.7,32.7,32.8,32.8,32.8,32.9,32.9]},
+  aug:{temp:[25.5,24.6,21.0,15.5,11.5,9.2,8.2,7.6,7.2], sal:[31.0,31.2,31.8,32.3,32.6,32.7,32.8,32.9,32.9]}
+};
+['feb','aug'].forEach(function(m){
+  argo[m].den=argo[m].temp.map(function(t,i){return sigmaT(t,argo[m].sal[i]);});
+});
+var vinfo={temp:{n:'수온',u:' ℃',min:4,max:28},sal:{n:'염분',u:' psu',min:30.5,max:33.5},den:{n:'밀도(σt)',u:'',min:20,max:26.5}};
+var argoV='temp';
+function drawArgo(){
+  var svg=document.getElementById('argoSvg'); svg.innerHTML='';
+  var X0=90,X1=600,Y0=50,Y1=290, vi=vinfo[argoV];
+  function px(v){return X0+(v-vi.min)/(vi.max-vi.min)*(X1-X0);}
+  function py(d){return Y0+d/80*(Y1-Y0);}
+  svg.appendChild(el('line',{x1:X0,y1:Y0,x2:X0,y2:Y1,stroke:'#12212e','stroke-width':1.5}));
+  svg.appendChild(el('line',{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:'#12212e','stroke-width':1.5}));
+  svg.appendChild(txt(X1,Y0-14,vi.n+' →',{'font-size':12,'font-weight':700,'text-anchor':'end'}));
+  svg.appendChild(txt(X0-10,Y0-16,'깊이 ↓ (m)',{'font-size':12,'font-weight':700,'text-anchor':'end'}));
+  for(var i=0;i<=4;i++){
+    var v=vi.min+(vi.max-vi.min)*i/4;
+    svg.appendChild(el('line',{x1:px(v),y1:Y0,x2:px(v),y2:Y1,stroke:'#eef4f9'}));
+    svg.appendChild(txt(px(v),Y0-4,(Math.round(v*10)/10),{'font-size':10,fill:'#5b7185','text-anchor':'middle'}));
+  }
+  [0,20,40,60,80].forEach(function(d){
+    svg.appendChild(el('line',{x1:X0,y1:py(d),x2:X1,y2:py(d),stroke:'#f2f6fa'}));
+    svg.appendChild(txt(X0-8,py(d)+4,d,{'font-size':10,fill:'#5b7185','text-anchor':'end'}));
+  });
+  [['feb','#1668a8','2월'],['aug','#e8663c','8월']].forEach(function(s,k){
+    var arr=argo[s[0]][argoV], d='';
+    arr.forEach(function(v,i){d+=(i?' L':'M')+px(v)+' '+py(depths[i]);});
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:s[1],'stroke-width':3.5,'stroke-linejoin':'round'}));
+    arr.forEach(function(v,i){svg.appendChild(el('circle',{cx:px(v),cy:py(depths[i]),r:3.5,fill:s[1]}));});
+    svg.appendChild(el('line',{x1:220+k*130,y1:325,x2:255+k*130,y2:325,stroke:s[1],'stroke-width':3.5}));
+    svg.appendChild(txt(261+k*130,329,'황해 '+s[2],{'font-size':12,'font-weight':800,fill:s[1]}));
+  });
+  var m={
+    temp:'2월에는 <b>겨울철 냉각과 강한 바람</b>으로 표층부터 바닥까지 고르게 섞여 수온이 거의 일정합니다(혼합층이 매우 두꺼움). 반면 8월에는 표층만 강하게 데워져 <b>뚜렷한 수온 약층</b>이 나타나며, 수심 50 m 아래에는 겨울에 차가워진 물이 그대로 남아 있습니다.',
+    sal:'8월 표층의 염분이 낮습니다. <b>장마와 태풍으로 강수량이 많고 하천을 통한 담수 유입이 늘기 때문</b>입니다. 깊은 곳의 염분은 두 시기가 거의 같습니다.',
+    den:'밀도는 <b>수온이 낮을수록, 염분이 높을수록 큽니다.</b> 8월 표층은 수온이 높고 염분이 낮아 밀도가 가장 작고, 깊이 내려갈수록 급격히 커집니다. 즉 여름에는 <b>층이 안정하게 나뉘어(성층) 위아래 물이 잘 섞이지 않습니다.</b> 2월에는 위아래 밀도 차가 거의 없어 잘 섞입니다.'
+  };
+  document.getElementById('argoMsg').innerHTML=m[argoV];
+}
+document.querySelectorAll('#argoPills .pill').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#argoPills .pill').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); argoV=b.dataset.v; drawArgo();
+  });
+});
+drawArgo();
+
+/* ---------- ④ T-S 다이어그램 ---------- */
+var TX0=80,TX1=610,TY0=40,TY1=370,S0=30,S1=38,T0=0,T1=30;
+function sx(s){return TX0+(s-S0)/(S1-S0)*(TX1-TX0);}
+function sy(t){return TY1-(t-T0)/(T1-T0)*(TY1-TY0);}
+function solveT(sig,s){
+  var lo=T0,hi=T1;
+  if((sigmaT(lo,s)-sig)*(sigmaT(hi,s)-sig)>0) return null;
+  for(var i=0;i<40;i++){var m=(lo+hi)/2; if((sigmaT(lo,s)-sig)*(sigmaT(m,s)-sig)<=0) hi=m; else lo=m;}
+  return (lo+hi)/2;
+}
+function drawTS(){
+  var svg=document.getElementById('tsSvg'); svg.innerHTML='';
+  svg.appendChild(el('rect',{x:TX0,y:TY0,width:TX1-TX0,height:TY1-TY0,fill:'#fbfdff',stroke:'#dde7ef'}));
+  for(var s=30;s<=38;s+=1){
+    svg.appendChild(el('line',{x1:sx(s),y1:TY0,x2:sx(s),y2:TY1,stroke:'#eef4f9'}));
+    svg.appendChild(txt(sx(s),TY1+18,s,{'font-size':11,fill:'#5b7185','text-anchor':'middle'}));
+  }
+  for(var t=0;t<=30;t+=5){
+    svg.appendChild(el('line',{x1:TX0,y1:sy(t),x2:TX1,y2:sy(t),stroke:'#eef4f9'}));
+    svg.appendChild(txt(TX0-8,sy(t)+4,t,{'font-size':11,fill:'#5b7185','text-anchor':'end'}));
+  }
+  svg.appendChild(txt((TX0+TX1)/2,TY1+40,'염분 (psu) →',{'font-size':13,'font-weight':800,'text-anchor':'middle'}));
+  svg.appendChild(txt(24,TY0+4,'수온',{'font-size':13,'font-weight':800,'text-anchor':'middle'}));
+  svg.appendChild(txt(24,TY0+20,'(℃)',{'font-size':13,'font-weight':800,'text-anchor':'middle'}));
+
+  for(var sig=18;sig<=31;sig++){
+    var d='',started=false,last=null;
+    for(var ss=S0;ss<=S1+0.001;ss+=0.1){
+      var tt=solveT(sig,ss);
+      if(tt===null){started=false;continue;}
+      d+=(started?' L':'M')+sx(ss)+' '+sy(tt); started=true; last=[ss,tt];
+    }
+    if(!d) continue;
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:'#b9c9d6','stroke-width':1.2}));
+    if(last){
+      var lx=sx(last[0]), ly=sy(last[1]);
+      if(lx>TX1-4){ lx=TX1-4; }
+      svg.appendChild(txt(lx-2,ly-4,sig,{'font-size':10,fill:'#8ea3b5','text-anchor':'end','font-weight':700}));
+    }
+  }
+  svg.appendChild(txt(TX1,TY1+40,'회색 곡선 = 등밀도선 (σt)',{'font-size':11,fill:'#8ea3b5','text-anchor':'end'}));
+
+  var ta=+document.getElementById('tA').value, sa=+document.getElementById('sA').value;
+  var tb=+document.getElementById('tB').value, sb=+document.getElementById('sB').value;
+  document.getElementById('tAV').textContent=ta+' ℃';
+  document.getElementById('sAV').textContent=sa.toFixed(1);
+  document.getElementById('tBV').textContent=tb+' ℃';
+  document.getElementById('sBV').textContent=sb.toFixed(1);
+  var da=sigmaT(ta,sa), db=sigmaT(tb,sb);
+
+  [[sa,ta,'#e8663c','A'],[sb,tb,'#1668a8','B']].forEach(function(p){
+    svg.appendChild(el('line',{x1:sx(p[0]),y1:sy(p[1]),x2:sx(p[0]),y2:TY1,stroke:p[2],'stroke-dasharray':'4 4','stroke-width':1.3,opacity:.65}));
+    svg.appendChild(el('line',{x1:TX0,y1:sy(p[1]),x2:sx(p[0]),y2:sy(p[1]),stroke:p[2],'stroke-dasharray':'4 4','stroke-width':1.3,opacity:.65}));
+    svg.appendChild(el('circle',{cx:sx(p[0]),cy:sy(p[1]),r:8,fill:p[2],stroke:'#fff','stroke-width':2.5}));
+    svg.appendChild(txt(sx(p[0])+14,sy(p[1])-10,p[3],{'font-size':15,'font-weight':800,fill:p[2]}));
+  });
+
+  var hi = da>db?'A':'B', lo = da>db?'B':'A';
+  var diff=Math.abs(da-db);
+  var msg='<b>해수 A</b>의 밀도 σt = <b>'+da.toFixed(2)+'</b> &nbsp;|&nbsp; <b>해수 B</b>의 밀도 σt = <b>'+db.toFixed(2)+'</b><br>';
+  if(diff<0.05){
+    msg+='두 해수의 밀도가 <b>거의 같습니다.</b> 이런 경우 두 해수가 만나도 위아래로 섞이지 않고 <b>나란히 옆으로</b> 흘러갑니다. (수온과 염분이 서로 달라도 밀도는 같을 수 있다는 점이 T-S 다이어그램의 핵심입니다!)';
+  }else{
+    msg+='밀도는 <b>'+hi+' &gt; '+lo+'</b> 입니다. 두 해수가 만나면 밀도가 큰 <b>'+hi+'가 아래로 가라앉고</b>, 밀도가 작은 <b>'+lo+'는 위로 올라가</b> <b>대류</b>가 일어납니다.';
+  }
+  document.getElementById('tsMsg').innerHTML=msg;
+}
+['tA','sA','tB','sB'].forEach(function(id){document.getElementById(id).addEventListener('input',drawTS);});
+drawTS();
+
+/* ---------- ⑤ 퀴즈 ---------- */
+var OX=['O (맞다)','X (아니다)'];
+var QS=[
+ {q:'바람이 강하게 불수록 혼합층의 두께는 두꺼워진다.',o:OX,a:0,
+  e:'혼합층은 <b>바람의 영향</b>으로 해수가 섞여 수온이 거의 일정한 층입니다. 바람이 강할수록 더 깊은 곳까지 섞이므로 혼합층이 두꺼워집니다.'},
+ {q:'수온 약층에 대한 설명으로 옳은 것은?',
+  o:['바람의 영향으로 해수가 활발하게 섞인다.','깊이에 따라 수온이 급격히 낮아지며 매우 안정하다.','태양 복사 에너지가 가장 많이 흡수되는 층이다.','계절에 따라 수온 변화가 거의 없는 층이다.'],a:1,
+  e:'수온 약층은 <b>바람의 영향을 받지 않고</b>, 아래로 갈수록 수온이 급격히 낮아집니다. 위는 따뜻하고 아래는 차가워 <b>매우 안정</b>하므로 물질과 에너지의 전달을 억제합니다.'},
+ {q:'심해층은 계절에 따라 수온 변화가 크게 나타난다.',o:OX,a:1,
+  e:'심해층은 <b>태양 복사 에너지의 영향을 받지 않으므로</b> 계절이나 위도에 관계없이 연중 수온이 낮고 거의 일정합니다.'},
+ {q:'위도가 비슷한 두 해역인데 표층 수온이 서로 다르다. 가장 주된 원인은?',
+  o:['자전 속도의 차이','해류(난류·한류)의 영향','달의 인력 차이','해수의 염분 차이'],a:1,
+  e:'위도가 같으면 받는 태양 복사 에너지가 비슷합니다. 그럼에도 수온이 다르다면 따뜻한 물을 나르는 <b>난류</b>나 차가운 물을 나르는 <b>한류</b>의 영향을 의심해야 합니다.'},
+ {q:'표층 수온은 대체로 저위도에서 높고 고위도에서 낮다.',o:OX,a:0,
+  e:'표층 수온은 <b>태양 복사 에너지량에 비례</b>합니다. 저위도는 태양 고도가 높아 단위 면적당 받는 에너지가 많으므로 수온이 높습니다.'},
+ {q:'다음 중 표층 염분이 가장 높게 나타나는 해역은?',
+  o:['비가 많이 내리는 적도 부근','빙하가 녹고 있는 극지방','날씨가 맑은 중위도 고압대','큰 강이 흘러드는 연안'],a:2,
+  e:'중위도 고압대는 하강 기류로 날씨가 맑아 <b>증발량 &gt; 강수량</b>이 되므로 염분이 가장 높습니다. 나머지는 모두 담수가 더해져 염분이 낮아지는 곳입니다.'},
+ {q:'빙하가 녹고 있는 해역은 주변보다 염분이 높아진다.',o:OX,a:1,
+  e:'빙하가 녹으면 <b>담수가 공급</b>되므로 염분이 <b>낮아집니다.</b> 반대로 해수가 얼 때는 염류가 빠져나와 남은 해수의 염분이 높아집니다.'},
+ {q:'같은 계절에 황해의 염분이 동해보다 낮게 나타나는 주된 이유는?',
+  o:['황해의 수심이 얕기 때문','황해로 흘러드는 하천의 담수 유입이 많기 때문','황해에 난류가 흐르기 때문','황해의 증발량이 매우 많기 때문'],a:1,
+  e:'같은 계절, 다른 해역을 비교할 때는 <b>연안의 면적과 담수 유입</b>을 봅니다. 황해는 큰 강들이 흘러들어 담수 유입이 많으므로 염분이 낮습니다.'},
+ {q:'같은 해역에서 8월의 표층 염분이 2월보다 낮은 이유는?',
+  o:['여름철 강수량이 많아 담수가 더해지기 때문','여름철 증발량이 많기 때문','여름철 해수가 얼기 때문','여름철 바람이 약하기 때문'],a:0,
+  e:'같은 해역, 다른 계절을 비교할 때는 <b>날씨(강수량)</b>를 봅니다. 우리나라 여름철은 장마와 태풍으로 강수량이 많아 표층 염분이 낮아집니다.'},
+ {q:'해수의 밀도에 대한 설명으로 옳지 <b>않은</b> 것은?',
+  o:['수온이 높아지면 부피가 늘어나 밀도가 작아진다.','염분이 높아지면 질량이 늘어나 밀도가 커진다.','수심이 깊어질수록 수온이 낮아져 밀도가 커진다.','수온과 염분이 서로 다르면 밀도는 반드시 다르다.'],a:3,
+  e:'T-S 다이어그램에서 <b>같은 등밀도선 위에 있는 해수</b>는 수온과 염분이 달라도 밀도가 같습니다. 밀도 = 질량/부피 ≒ 염분/온도 로 이해하면 나머지 설명은 모두 옳습니다.'},
+ {q:'수온이 높을수록 기체의 용해도는 커진다.',o:OX,a:1,
+  e:'기체의 용해도는 <b>수압에 비례하고 수온에 반비례</b>합니다. 즉 차갑고 깊은 물일수록 기체가 잘 녹습니다.'},
+ {q:'표층에서 용존 산소량이 많은 이유로 가장 적절한 것은?',
+  o:['해양 생물의 호흡이 활발하기 때문','식물성 플랑크톤의 광합성과 대기와의 기체 교환 때문','수압이 매우 크기 때문','염분이 낮기 때문'],a:1,
+  e:'표층은 빛이 닿아 <b>광합성</b>이 활발하고 <b>대기와 직접 접촉</b>하므로 용존 산소가 많습니다. 반대로 용존 이산화 탄소는 광합성에 쓰여 적습니다.'},
+ {q:'중간층보다 심층에서 용존 산소량이 다시 증가하는 이유는?',
+  o:['심층에서 광합성이 일어나기 때문','극지방의 차가운 표층 해수가 가라앉아 산소를 공급하기 때문','심층 생물이 산소를 만들기 때문','심층의 수온이 높기 때문'],a:1,
+  e:'극지방의 차갑고 산소가 풍부한 해수가 침강하여 심층으로 흘러들기 때문입니다. 게다가 심층은 <b>수온이 낮고 수압이 커</b> 기체가 잘 녹아 있습니다.'},
+ {q:'지구 온난화로 표층 수온이 상승하면 표층의 용존 산소량은 증가한다.',o:OX,a:1,
+  e:'수온이 높아지면 기체의 용해도가 <b>감소</b>하므로 표층 용존 산소량은 <b>줄어듭니다.</b> 이는 해양 생물의 생존을 위협하는 문제로 이어집니다.'}
+];
+var answered=0,correct=0;
+function buildQuiz(){
+  var box=document.getElementById('quiz'); box.innerHTML='';
+  answered=0;correct=0;upd();
+  QS.forEach(function(item,i){
+    var c=document.createElement('div'); c.className='qcard';
+    var h='<div class="qhead"><span class="qno">Q'+(i+1)+'</span><span class="qtext">'+item.q+'</span></div><div class="opts">';
+    item.o.forEach(function(o,j){h+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';});
+    h+='</div><div class="exp" id="exp'+i+'"><b>해설</b> · '+item.e+'</div>';
+    c.innerHTML=h; box.appendChild(c);
+  });
+  box.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.dataset.i,j=+b.dataset.j,item=QS[i];
+      var opts=b.parentNode.querySelectorAll('.opt');
+      opts.forEach(function(o,k){o.disabled=true; if(k===item.a)o.classList.add('correct');});
+      if(j!==item.a) b.classList.add('wrong'); else correct++;
+      answered++;
+      document.getElementById('exp'+i).classList.add('show');
+      upd();
+    });
+  });
+}
+function upd(){
+  document.getElementById('done').textContent=answered;
+  document.getElementById('score').textContent=correct;
+  var g='';
+  if(answered===QS.length){
+    var r=correct/QS.length;
+    g = r===1?'완벽합니다! 🎉' : r>=0.8?'잘했어요! 틀린 문항 해설을 꼭 읽어보세요.' : r>=0.6?'조금 더! 개념 탭을 다시 살펴봐요.' : '①~④ 탭을 한 번 더 복습하고 다시 도전!';
+  }
+  document.getElementById('grade').textContent=g;
+}
+document.getElementById('reset').addEventListener('click',buildQuiz);
+buildQuiz();
+</script>
+</body>
+</html>
